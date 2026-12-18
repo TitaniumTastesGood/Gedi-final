@@ -24,11 +24,13 @@ func summon_wave():
 		hivemind = get_node("/root/Root/Enemy_Hivemind")
 	var alien
 	var spawn_pos = Vector2(50, 50)
+	var spawn = "alien1"
 	for i in range(5):
 		spawn_pos.x = 50
 		for n in range(10):
-			alien = enemy_factory.add_spawn("alien1", root_node)
+			alien = enemy_factory.add_spawn(spawn, root_node)
 			alien.position = spawn_pos
 			spawn_pos.x += enemy_spread
 			hivemind.register_enemy(alien)
 		spawn_pos.y += enemy_spread
+		spawn = "alien" + str(i + 2)
