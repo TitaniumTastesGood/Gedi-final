@@ -9,6 +9,9 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d2e78"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m2f2n"]
+size = Vector2(20, 361)
+
 [node name="Root" type="Node2D" unique_id=1609550849]
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1271670242]
@@ -18,6 +21,9 @@ script = ExtResource("1_pyidc")
 [node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=984676582]
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("1_pq8q7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1273488999]
+shape = SubResource("RectangleShape2D_d2e78")
 
 [node name="Area2D" type="Area2D" parent="Player" unique_id=1147300725]
 
@@ -69,5 +75,19 @@ script = ExtResource("3_28aoi")
 
 [node name="Alien_Gun" type="Node" parent="." unique_id=1203723234]
 script = ExtResource("6_l8v81")
+
+[node name="Left_Boundary" type="StaticBody2D" parent="." unique_id=1953935768]
+position = Vector2(0, 334)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Left_Boundary" unique_id=469841593]
+position = Vector2(0, 170.5)
+shape = SubResource("RectangleShape2D_m2f2n")
+
+[node name="Right_Boundary" type="StaticBody2D" parent="." unique_id=1703459439]
+position = Vector2(1152, 334)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Right_Boundary" unique_id=680636451]
+position = Vector2(0, 170.5)
+shape = SubResource("RectangleShape2D_m2f2n")
 
 [connection signal="area_entered" from="Player/Area2D" to="Player" method="_on_area_2d_area_entered"]
