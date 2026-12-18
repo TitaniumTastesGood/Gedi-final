@@ -2,17 +2,23 @@ extends Node
 
 var root_node
 var enemy_factory
+var hivemind
 var enemy_spread = 50
 
 func _ready() -> void:
 	await get_tree().create_timer(0.2).timeout
 	summon_wave()
 
+func reset():
+	pass
+
 func summon_wave():
 	if root_node == null:
 		root_node = get_node("/root/Root")
 	if enemy_factory == null:
 		enemy_factory = get_node("/root/Root/Enemy_Factory")
+	if hivemind == null:
+		hivemind = get_node("/root/Root/Enemy_Hivemind")
 	var alien
 	var spawn_pos = Vector2(50, 50)
 	for i in range(5):
@@ -21,4 +27,5 @@ func summon_wave():
 			alien = enemy_factory.add_spawn("alien1", root_node)
 			alien.position = spawn_pos
 			spawn_pos.x += enemy_spread
+			hivemind.register_enemy(alien)
 		spawn_pos.y += enemy_spread

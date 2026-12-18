@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://clk0pv8y27gu0"]
+
+[ext_resource type="Script" uid="uid://bfqjhunk5068g" path="res://enemy_shot.gd" id="1_7dn4v"]
+[ext_resource type="Texture2D" uid="uid://dpij76ubhaurq" path="res://icon.svg" id="2_kwh0m"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vao7y"]
+radius = 3.0
+height = 12.0
+
+[node name="Enemy_Shot" type="Node2D" unique_id=1034644413]
+script = ExtResource("1_7dn4v")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1460291316]
+modulate = Color(1, 0.07450981, 0.09411765, 1)
+scale = Vector2(0.04, 0.1)
+texture = ExtResource("2_kwh0m")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1405911271]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1811275425]
+shape = SubResource("CapsuleShape2D_vao7y")

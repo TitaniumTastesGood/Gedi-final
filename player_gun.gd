@@ -1,6 +1,6 @@
-extends Node2D
+extends Node
 
-var chamber_size = 4
+var chamber_size = 8
 var bullet_objs = []
 
 func _ready() -> void:
@@ -9,5 +9,7 @@ func _ready() -> void:
 		add_child(bullet)
 		bullet_objs.append(bullet)
 
-func _process(delta: float) -> void:
-	pass
+func shoot():
+	var bul = bullet_objs.pop_front()
+	bul.spawn()
+	bullet_objs.append(bul)

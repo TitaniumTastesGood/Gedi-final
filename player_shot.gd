@@ -1,11 +1,24 @@
 extends Node2D
 
+var player_ref
+var active = false
+var kills_enemies = true
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	visible = false
+	player_ref = get_node("/root/Root/Player")
 
+func spawn():
+	active = true
+	visible = true
+	position = player_ref.position
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func despawn():
+	active = false
+	visible = false
+
+func _process(_delta: float) -> void:
+	if active:
+		position.y -= 5
+		if position.y <= -10:
+			despawn()
