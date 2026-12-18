@@ -16,5 +16,5 @@ func get_spawn(id: String):
 
 func add_spawn(id: String, parent: Node):
 	var instance = get_spawn(id)
-	parent.add_child(instance)
+	parent.call_deferred("add_child", instance)
 	return instance

@@ -53,9 +53,17 @@ func kill_them_all():
 	moves_before_changing = 25
 	move_time = 0
 	shoot_time = 0
+	time_until_move = 1.5
 
 func _on_alien_died(deceased):
 	enemies_left -= 1
 	enemy_list.erase(deceased)
 	if enemies_left % 5 == 0:
 		time_until_move -= 0.1
+	if enemies_left == 0:
+		next_dir = Vector2.RIGHT
+		moves_before_changing = 25
+		move_time = 0
+		shoot_time = 0
+		time_until_move = 1.5
+		get_node("/root/WaveManager").summon_wave()
