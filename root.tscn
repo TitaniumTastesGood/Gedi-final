@@ -37,6 +37,7 @@ script = ExtResource("3_vvh5c")
 script = ExtResource("5_jnlp7")
 
 [node name="Score_Label" type="Label" parent="." unique_id=1078000339]
+z_index = 99
 offset_top = 4.0
 offset_right = 1152.0
 offset_bottom = 27.0
@@ -45,6 +46,7 @@ horizontal_alignment = 1
 
 [node name="You_Died_Text" type="Node2D" parent="." unique_id=1714558505]
 visible = false
+z_index = 99
 
 [node name="Top_Text" type="Label" parent="You_Died_Text" unique_id=509133647]
 offset_top = 287.0
