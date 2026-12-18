@@ -44,6 +44,16 @@ func register_enemy(enemy):
 	enemy.alien_died.connect(_on_alien_died)
 	score_man.listen_to_enemy(enemy)
 
+func kill_them_all():
+	for guy in enemy_list:
+		guy.queue_free()
+	enemies_left = 0
+	enemy_list.clear()
+	next_dir = Vector2.RIGHT
+	moves_before_changing = 25
+	move_time = 0
+	shoot_time = 0
+
 func _on_alien_died(deceased):
 	enemies_left -= 1
 	enemy_list.erase(deceased)

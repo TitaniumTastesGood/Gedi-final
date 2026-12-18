@@ -13,3 +13,7 @@ func shoot(shooter):
 	var bul = bullet_objs.pop_front()
 	bul.spawn(shooter)
 	bullet_objs.append(bul)
+
+func despawn_all():
+	for bullet in bullet_objs:
+		bullet.despawn()

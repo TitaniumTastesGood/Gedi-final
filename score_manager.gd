@@ -12,6 +12,10 @@ func listen_to_enemy(enemy):
 func _on_alien_died(_deceased):
 	gain_score(100)
 
+func reset_score():
+	score = 0
+	text.text = str(score).pad_zeros(7)
+
 func gain_score(amount:int):
 	score += amount
 	text.text = str(score).pad_zeros(7)

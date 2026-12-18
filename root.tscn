@@ -37,6 +37,33 @@ offset_bottom = 27.0
 text = "0000000"
 horizontal_alignment = 1
 
+[node name="You_Died_Text" type="Node2D" parent="." unique_id=1714558505]
+visible = false
+
+[node name="Top_Text" type="Label" parent="You_Died_Text" unique_id=509133647]
+offset_top = 287.0
+offset_right = 1152.0
+offset_bottom = 404.0
+theme_override_font_sizes/font_size = 64
+text = "DAMN. YOU DIED."
+horizontal_alignment = 1
+
+[node name="Bottom_Text" type="Label" parent="You_Died_Text" unique_id=1788891864]
+offset_top = 369.0
+offset_right = 1152.0
+offset_bottom = 404.0
+theme_override_font_sizes/font_size = 24
+text = "That like really sucks, and in fact you really suck for dying to this game for babies."
+horizontal_alignment = 1
+
+[node name="Bottomer_Text" type="Label" parent="You_Died_Text" unique_id=9012060]
+offset_top = 403.0
+offset_right = 1152.0
+offset_bottom = 449.0
+theme_override_font_sizes/font_size = 28
+text = "Anyway press the 'Shoot' key to try again if you want."
+horizontal_alignment = 1
+
 [node name="Player_Gun" type="Node" parent="." unique_id=1297274061]
 script = ExtResource("3_28aoi")
 

@@ -10,7 +10,10 @@ func _ready() -> void:
 	summon_wave()
 
 func reset():
-	pass
+	get_node("/root/Root/Enemy_Hivemind").kill_them_all()
+	get_node("/root/Root/Player_Gun").despawn_all()
+	get_node("/root/Root/Alien_Gun").despawn_all()
+	summon_wave()
 
 func summon_wave():
 	if root_node == null:

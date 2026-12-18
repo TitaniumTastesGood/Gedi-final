@@ -16,6 +16,7 @@ func spawn():
 func despawn():
 	active = false
 	visible = false
+	position = Vector2(0, 0)
 
 func _process(_delta: float) -> void:
 	if active:
