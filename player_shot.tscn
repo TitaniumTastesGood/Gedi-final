@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cbkyxes0rlyx0"]
+
+[ext_resource type="Script" uid="uid://dv8b2bsv3kviq" path="res://player_shot.gd" id="1_f6t6b"]
+[ext_resource type="Texture2D" uid="uid://dpij76ubhaurq" path="res://icon.svg" id="2_jc0ei"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vao7y"]
+radius = 3.0
+height = 14.0
+
+[node name="Player_Shot" type="Node2D" unique_id=1034644413]
+script = ExtResource("1_f6t6b")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1460291316]
+scale = Vector2(0.04, 0.1)
+texture = ExtResource("2_jc0ei")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1405911271]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1811275425]
+shape = SubResource("CapsuleShape2D_vao7y")
